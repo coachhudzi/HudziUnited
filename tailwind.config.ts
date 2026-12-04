@@ -8,8 +8,9 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        navy: "#0A2240",
-        gold: "#D4AF37",
+        "club-red": "#DA291C",
+        "club-yellow": "#FBE122",
+        "club-black": "#151515",
       },
     },
   },

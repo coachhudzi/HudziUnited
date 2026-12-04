@@ -1,7 +1,7 @@
 # Hudzi United project instructions
 
 - This repository contains the Hudzi United public website, built with Next.js 16, TypeScript, Tailwind CSS, and the App Router.
-- Keep the experience welcoming, clear, mobile-first, accessible, and consistent with the club colors: navy `#0A2240`, gold `#D4AF37`, and white.
+- Keep both sites welcoming, clear, mobile-first, and accessible. The Hudzi United main page uses a Manchester United-inspired red `#DA291C`, yellow `#FBE122`, black, and white palette; the AMSA Girls site keeps navy `#0A2240`, gold `#D4AF37`, and white. Use colors only; do not copy Manchester United logos or imply an affiliation.
 - Prefer small, focused changes that preserve the current static-export deployment to Cloudflare Pages. The production build must write deployable files to `out/`.
 - Use semantic HTML, descriptive link text, keyboard-visible focus states, and reduced-motion support. Do not add a dependency for functionality that can be handled with existing platform features.
 - Keep club information accurate. Treat contact details, social profiles, schedules, and registration as placeholders until the club confirms them.

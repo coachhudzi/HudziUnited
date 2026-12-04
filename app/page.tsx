@@ -8,11 +8,11 @@ function ClubMark({ small = false }: { small?: boolean }) {
     >
       <path
         d="M50 4 91 19v31c0 26-15 45-41 58C24 95 9 76 9 50V19L50 4Z"
-        fill="#0A2240"
-        stroke="#D4AF37"
+        fill="#DA291C"
+        stroke="#FBE122"
         strokeWidth="4"
       />
-      <path d="M18 25 50 13l32 12v8H18v-8Z" fill="#D4AF37" />
+      <path d="M18 25 50 13l32 12v8H18v-8Z" fill="#FBE122" />
       <path d="M19 41h62v8H19z" fill="#fff" fillOpacity=".13" />
       <text
         x="50"
@@ -26,7 +26,7 @@ function ClubMark({ small = false }: { small?: boolean }) {
       >
         HU
       </text>
-      <circle cx="50" cy="93" r="3" fill="#D4AF37" />
+      <circle cx="50" cy="93" r="3" fill="#FBE122" />
     </svg>
   );
 }
