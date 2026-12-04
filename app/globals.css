@@ -61,6 +61,11 @@ a {
   color: white;
 }
 
+.site-header--interior {
+  position: relative;
+  background: var(--black);
+}
+
 .brand-lockup,
 .footer-brand {
   display: inline-flex;
@@ -108,6 +113,7 @@ a {
 
 .main-nav a {
   text-decoration: none;
+  white-space: nowrap;
   transition: color 180ms ease;
 }
 
@@ -116,14 +122,14 @@ a {
   color: var(--gold-light);
 }
 
-.main-nav .nav-contact {
+.main-nav .nav-amsa {
   display: inline-flex;
   align-items: center;
   gap: 8px;
   color: var(--gold-light);
 }
 
-.nav-contact svg,
+.nav-amsa svg,
 .button svg,
 .email-link svg {
   width: 17px;
@@ -479,7 +485,7 @@ a {
 }
 
 .about-copy p,
-.updates-copy > p:last-child,
+.teams-copy > p:last-child,
 .contact-details > p:first-child {
   margin: 0;
   color: #5e6978;
@@ -534,72 +540,177 @@ a {
   line-height: 1.7;
 }
 
-.updates {
-  overflow: hidden;
-  background:
-    radial-gradient(ellipse at 100% 20%, rgba(218, 41, 28, 0.35), transparent 45%),
-    var(--black);
+.teams {
+  padding: 92px 0;
+  background: #f4f4f2;
+}
+
+.teams-inner {
+  display: grid;
+  width: min(1090px, 84%);
+  grid-template-columns: 0.88fr 1.12fr;
+  align-items: center;
+  gap: 9%;
+  margin: 0 auto;
+}
+
+.teams-copy h2 {
+  margin: 0;
+  color: var(--black);
+  font-size: clamp(34px, 4vw, 48px);
+  font-weight: 750;
+  letter-spacing: -0.055em;
+  line-height: 1.08;
+}
+
+.teams-copy > p:last-child {
+  max-width: 360px;
+  margin-top: 18px;
+}
+
+.team-card {
+  display: grid;
+  grid-template-columns: 78px minmax(0, 1fr);
+  align-items: center;
+  gap: 23px;
+  padding: 28px;
+  border: 1px solid #e2e2df;
+  border-radius: 12px;
+  background: white;
+  box-shadow: 0 10px 28px rgba(21, 21, 21, 0.05);
+}
+
+.team-card-mark {
+  display: flex;
+  width: 78px;
+  height: 78px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--red);
+  color: var(--gold);
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  line-height: 1.35;
+}
+
+.team-card-mark span:last-child {
+  color: white;
+  font-size: 8px;
+  letter-spacing: 0.2em;
+}
+
+.team-label {
+  margin: 0 0 8px;
+  color: #9c2018;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.team-card h3 {
+  margin: 0;
+  color: var(--black);
+  font-size: 22px;
+  letter-spacing: -0.03em;
+}
+
+.team-card-content > p:not(.team-label) {
+  margin: 11px 0 0;
+  color: #5e6978;
+  font-size: 13px;
+  line-height: 1.75;
+}
+
+.team-card .button {
+  margin-top: 18px;
+}
+
+.button-red {
+  background: var(--red);
   color: white;
 }
 
-.updates-inner {
-  display: grid;
-  width: min(1090px, 84%);
-  grid-template-columns: 0.18fr 1fr 1.08fr;
-  align-items: center;
-  gap: 5%;
-  margin: 0 auto;
-  padding: 82px 0;
+.button-red:hover {
+  background: #b51c15;
 }
 
-.updates-mark {
-  align-self: start;
-  padding-top: 4px;
+.teams-note {
+  grid-column: 2;
+  margin: -12px 0 0;
+  color: #747f8b;
+  font-size: 10px;
 }
 
-.updates-copy .eyebrow {
-  margin-bottom: 15px;
+.people-hero {
+  padding-top: 76px;
+  padding-bottom: 54px;
 }
 
-.updates-copy h2 {
-  margin: 0 0 19px;
-  font-size: clamp(32px, 4vw, 47px);
+.people-hero h1 {
+  margin: 0;
+  color: var(--black);
+  font-size: clamp(44px, 6.6vw, 74px);
   font-weight: 750;
-  letter-spacing: -0.06em;
-  line-height: 1.04;
+  letter-spacing: -0.07em;
+  line-height: 1;
 }
 
-.updates-copy > p:last-child {
-  max-width: 340px;
-  color: rgba(255, 255, 255, 0.63);
-  font-size: 12px;
+.people-hero > p:last-child {
+  max-width: 620px;
+  margin: 22px 0 0;
+  color: #5e6978;
+  font-size: 15px;
+  line-height: 1.8;
 }
 
-.coming-list {
-  border-top: 1px solid rgba(255, 255, 255, 0.15);
+.founders {
+  padding-bottom: 110px;
 }
 
-.coming-list > div {
+.founder-grid {
   display: grid;
-  min-height: 55px;
-  grid-template-columns: 30px 1fr auto;
-  align-items: center;
-  gap: 10px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
-  color: rgba(255, 255, 255, 0.9);
-  font-size: 11px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
 }
 
-.coming-list > div > span {
-  color: var(--gold);
+.founder-card {
+  min-height: 220px;
+  padding: 31px;
+  border-top: 4px solid var(--red);
+  background: #f4f4f2;
+}
+
+.founder-number {
+  color: #9c2018;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+}
+
+.founder-role {
+  margin: 24px 0 8px;
+  color: #9c2018;
   font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
 }
 
-.coming-list b {
-  color: rgba(255, 255, 255, 0.47);
-  font-size: 8px;
-  font-weight: 500;
-  letter-spacing: 0.04em;
+.founder-card h3 {
+  margin: 0;
+  color: var(--black);
+  font-size: clamp(22px, 3vw, 30px);
+  letter-spacing: -0.04em;
+}
+
+.founder-note {
+  margin: 16px 0 0;
+  color: var(--muted);
+  font-size: 12px;
 }
 
 .contact {
@@ -753,12 +864,8 @@ a {
   }
 
   .main-nav {
-    gap: 18px;
+    gap: 14px;
     font-size: 10px;
-  }
-
-  .main-nav > a:first-child {
-    display: none;
   }
 
   .hero {
@@ -790,10 +897,10 @@ a {
     column-gap: 7%;
   }
 
-  .updates-inner {
+  .teams-inner {
     width: 88%;
-    grid-template-columns: 0.12fr 1fr 1.1fr;
-    gap: 4%;
+    grid-template-columns: 0.8fr 1.2fr;
+    gap: 5%;
   }
 }
 
@@ -825,12 +932,8 @@ a {
   }
 
   .main-nav {
-    gap: 13px;
-    font-size: 9px;
-  }
-
-  .main-nav > a:nth-child(2) {
-    display: none;
+    gap: 8px;
+    font-size: 8px;
   }
 
   .hero {
@@ -967,32 +1070,76 @@ a {
     font-size: 10px;
   }
 
-  .updates-inner {
+  .teams {
+    padding: 68px 0;
+  }
+
+  .teams-inner {
     width: 88%;
     grid-template-columns: 1fr;
-    gap: 18px;
-    padding: 57px 0 61px;
+    gap: 22px;
   }
 
-  .updates-mark {
-    display: none;
+  .teams-copy h2 {
+    font-size: clamp(34px, 9vw, 44px);
   }
 
-  .updates-copy h2 {
-    font-size: 42px;
+  .team-card {
+    grid-template-columns: 58px minmax(0, 1fr);
+    gap: 14px;
+    padding: 18px;
   }
 
-  .coming-list {
-    margin-top: 9px;
+  .team-card-mark {
+    width: 58px;
+    height: 58px;
+    font-size: 9px;
   }
 
-  .coming-list > div {
-    min-height: 52px;
-    font-size: 10px;
+  .team-card-mark span:last-child {
+    font-size: 6px;
   }
 
-  .coming-list b {
-    font-size: 7px;
+  .team-card h3 {
+    font-size: 18px;
+  }
+
+  .team-card-content > p:not(.team-label) {
+    font-size: 11px;
+  }
+
+  .team-card .button {
+    gap: 8px;
+    padding: 0 10px;
+    font-size: 9px;
+  }
+
+  .teams-note {
+    grid-column: 1;
+    margin: -10px 0 0;
+  }
+
+  .people-hero {
+    padding-top: 60px;
+    padding-bottom: 38px;
+  }
+
+  .people-hero h1 {
+    font-size: clamp(40px, 11vw, 56px);
+  }
+
+  .founders {
+    padding-bottom: 72px;
+  }
+
+  .founder-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .founder-card {
+    min-height: 0;
+    padding: 24px;
   }
 
   .contact {

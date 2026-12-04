@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0A2240">
+  <title>Roster | AMSA Girls Soccer</title>
+  <link rel="icon" type="image/jpeg" href="assets/brand/amsa-eagles-logo.jpeg">
+  <link rel="stylesheet" href="assets/site.css">
+  <script defer src="assets/data.js"></script>
+  <script defer src="assets/site.js"></script>
+</head>
+<body data-page="roster">
+  <header class="site-header">
+    <a class="brand" href="/" aria-label="AMSA Womens Soccer home"><img class="brand-mark" src="assets/brand/amsa-eagles-logo.jpeg" alt="" aria-hidden="true"></a>
+    <div class="header-center">
+      <div class="header-title"><strong>AMSA Womens Soccer</strong><small>2026–27 season</small></div>
+      <nav class="main-nav" aria-label="Main navigation">
+      <a href="/" data-nav="home">Home</a><a href="schedule.html" data-nav="schedule">Schedule</a><a href="roster.html" data-nav="roster">Roster</a><a href="rankings.html" data-nav="rankings">Power rankings</a><a href="handbook.html" data-nav="handbook">Handbook</a><a href="resources.html" data-nav="resources">Program resources</a><a href="coach-printables.html" data-nav="printables">Coach printables</a>
+      </nav>
+    </div>
+    <img class="season-mark" src="assets/brand/protect-the-nest-2026-27.png" alt="AMSA Protect the Nest 2026-27 soccer crest">
+  </header>
+  <main class="page-wrap">
+    <section class="page-hero roster-hero" aria-labelledby="page-heading">
+      <div class="page-hero-heading"><h1 id="page-heading" class="page-hero-title">Meet the players</h1><p class="page-hero-refresh"></p></div>
+      <div class="page-hero-copy">
+        <p>Browse players by season or view every player-season record at once. Select a name to open the player profile; unavailable statistics appear as —.</p>
+      </div>
+      <section class="page-hero-controls roster-tools" aria-label="Roster filters">
+        <label class="search-field"><span class="visually-hidden">Search roster</span><span aria-hidden="true">⌕</span><input id="roster-search" type="search" placeholder="Search name, team, or year" autocomplete="off"></label>
+        <label class="select-field"><span class="visually-hidden">Filter by season</span><select id="roster-season"><option value="career">Career</option></select></label>
+        <label class="select-field"><span class="visually-hidden">Filter by team</span><select id="roster-team"><option value="all">All teams</option></select></label>
+        <span class="muted" id="roster-count" aria-live="polite" hidden></span>
+      </section>
+      <img class="page-hero-mark" src="assets/brand/protect-the-nest-2026-27.png" alt="" aria-hidden="true">
+    </section>
+    <section class="panel roster-panel" aria-live="polite">
+      <div class="roster-top-scroll" id="roster-top-scroll" role="region" aria-label="Scroll roster table horizontally" tabindex="0" hidden>
+        <div id="roster-top-scroll-content" aria-hidden="true"></div>
+      </div>
+      <div class="table-scroll" id="roster-table-scroll" role="region" aria-label="Roster table" tabindex="0">
+        <table class="data-table roster-table">
+          <caption class="visually-hidden">AMSA girls soccer career and season roster</caption>
+          <thead id="roster-head"></thead>
+          <tbody id="roster-rows"></tbody>
+        </table>
+      </div>
+    </section>
+    <p class="data-note">Historical positions and jersey numbers are unavailable in the source workbook. Player contacts, tryout evaluations, and attendance details are not displayed.</p>
+  </main>
+  <footer class="site-footer"><span class="footer-brand"><img src="assets/brand/amsa-eagles-logo.jpeg" alt="" aria-hidden="true">AMSA Girls Soccer · 2026–27</span><span>Team roster</span></footer>
+  <div class="roster-sticky-head" id="roster-sticky-head" aria-hidden="true" hidden>
+    <table class="data-table roster-table" id="roster-sticky-table"><thead id="roster-sticky-head-row"></thead></table>
+  </div>
+</body>
+</html>

@@ -1,24 +1,25 @@
 import type { Metadata, Viewport } from "next";
-import "./globals.css";
+import Script from "next/script";
 
 const siteUrl = "https://amsagirls.hudziunited.com";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: "AMSA Girls | Hudzi United",
+  title: "AMSA Girls Soccer | 2026–27",
   description:
-    "The AMSA Girls site is in development. More information and updates will be shared here soon.",
+    "AMSA Girls Soccer schedules, team information, rankings, handbook, and program resources for the 2026–27 season.",
   openGraph: {
-    title: "AMSA Girls | Hudzi United",
+    title: "AMSA Girls Soccer | 2026–27",
     description:
-      "A dedicated online home for AMSA Girls is in development. Check back for updates.",
+      "Schedules, team information, rankings, handbook, and program resources for AMSA Girls Soccer.",
     url: siteUrl,
-    siteName: "Hudzi United AMSA Girls",
+    siteName: "AMSA Girls Soccer",
     locale: "en_US",
     type: "website",
+    images: ["/assets/brand/amsa-eagles-logo.jpeg"],
   },
   icons: {
-    icon: "/favicon.svg",
+    icon: "/assets/brand/amsa-eagles-logo.jpeg",
   },
 };
 
@@ -33,7 +34,16 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <head>
+        {/* This stylesheet is also linked by the standalone legacy HTML pages. */}
+        {/* eslint-disable-next-line @next/next/no-css-tags */}
+        <link rel="stylesheet" href="/assets/site.css" />
+        <Script src="/assets/data.js" strategy="beforeInteractive" />
+      </head>
+      <body data-page="home">
+        {children}
+        <Script src="/assets/site.js" strategy="afterInteractive" />
+      </body>
     </html>
   );
 }

@@ -1,49 +1,10 @@
-function ClubMark({ small = false }: { small?: boolean }) {
-  return (
-    <svg
-      aria-hidden="true"
-      className={small ? "club-mark club-mark--small" : "club-mark"}
-      viewBox="0 0 100 112"
-      fill="none"
-    >
-      <path
-        d="M50 4 91 19v31c0 26-15 45-41 58C24 95 9 76 9 50V19L50 4Z"
-        fill="#DA291C"
-        stroke="#FBE122"
-        strokeWidth="4"
-      />
-      <path d="M18 25 50 13l32 12v8H18v-8Z" fill="#FBE122" />
-      <path d="M19 41h62v8H19z" fill="#fff" fillOpacity=".13" />
-      <text
-        x="50"
-        y="78"
-        textAnchor="middle"
-        fill="white"
-        fontFamily="Arial, sans-serif"
-        fontSize="30"
-        fontWeight="800"
-        letterSpacing="-2"
-      >
-        HU
-      </text>
-      <circle cx="50" cy="93" r="3" fill="#FBE122" />
-    </svg>
-  );
-}
-
-function ArrowIcon() {
-  return (
-    <svg aria-hidden="true" viewBox="0 0 20 20" fill="none">
-      <path
-        d="M4.167 10h11.666m0 0L10 4.167M15.833 10 10 15.833"
-        stroke="currentColor"
-        strokeWidth="1.7"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
+import Link from "next/link";
+import {
+  ArrowIcon,
+  ClubMark,
+  SiteFooter,
+  SiteHeader,
+} from "./components/site-chrome";
 
 const values = [
   {
@@ -73,30 +34,13 @@ const values = [
 ];
 
 export default function Home() {
-  const year = new Date().getFullYear();
-
   return (
     <>
       <a className="skip-link" href="#main">
         Skip to content
       </a>
 
-      <header className="site-header">
-        <a className="brand-lockup" href="#home" aria-label="Hudzi United home">
-          <ClubMark small />
-          <span>
-            <strong>HUDZI</strong>
-            <span className="brand-subtitle">UNITED</span>
-          </span>
-        </a>
-        <nav className="main-nav" aria-label="Main navigation">
-          <a href="#about">Our club</a>
-          <a href="#updates">What&apos;s coming</a>
-          <a className="nav-contact" href="#contact">
-            Get in touch <ArrowIcon />
-          </a>
-        </nav>
-      </header>
+      <SiteHeader />
 
       <main id="main">
         <section className="hero" id="home" aria-labelledby="hero-title">
@@ -109,22 +53,25 @@ export default function Home() {
                 <br />
                 <span>United</span>
               </h1>
-              <p className="hero-subheadline">Official Website Launching Soon</p>
+              <p className="hero-subheadline">
+                Supporting the teams we coach
+              </p>
               <p className="hero-intro">
-                Hudzi United is bringing players and community together.
-                Our official home on the web is almost here.
+                Hudzi United brings teams, players, and communities together.
+                Explore the programs we coach and support, starting with AMSA
+                Girls Soccer.
               </p>
               <div className="hero-actions">
-                <a className="button button-gold" href="#updates">
-                  The club is coming <ArrowIcon />
+                <a className="button button-gold" href="#teams">
+                  Explore our teams <ArrowIcon />
                 </a>
-                <a className="text-link" href="#about">
-                  Get to know us <span aria-hidden="true">↓</span>
-                </a>
+                <Link className="text-link" href="/get-to-know-us/">
+                  Get to know us <span aria-hidden="true">→</span>
+                </Link>
               </div>
               <div className="launch-note">
                 <span className="launch-dot" />
-                <span>Official website launching soon</span>
+                <span>Players, coaches, and community</span>
               </div>
             </div>
 
@@ -159,14 +106,13 @@ export default function Home() {
           </div>
           <div className="about-copy">
             <p>
-              Hudzi United is a new soccer club in Marlborough, Massachusetts,
-              built on the belief that football can bring out the best in all of
-              us. We&apos;re creating a place where young players can develop,
-              teammates can grow together, and our community can take pride in
-              something shared.
+              Hudzi United exists to showcase the teams we coach and support,
+              celebrate the people behind them, and keep our soccer community
+              connected. We believe young players grow through teamwork,
+              encouragement, and a shared love of the game.
             </p>
             <p className="about-emphasis">
-              A club with ambition. A community at its heart.
+              A shared home for players, coaches, and families.
             </p>
           </div>
           <div className="values-grid">
@@ -180,23 +126,43 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="updates" id="updates" aria-labelledby="updates-title">
-          <div className="updates-inner">
-            <div className="updates-mark"><ClubMark small /></div>
-            <div className="updates-copy">
-              <p className="eyebrow">The work is underway</p>
-              <h2 id="updates-title">We&apos;re building<br />our home online.</h2>
+        <section className="teams" id="teams" aria-labelledby="teams-title">
+          <div className="teams-inner">
+            <div className="teams-copy">
+              <p className="eyebrow eyebrow-dark">Our teams</p>
+              <h2 id="teams-title">
+                Teams we coach
+                <br />
+                and support.
+              </h2>
               <p>
-                The full Hudzi United website is in development. Soon, you&apos;ll
-                find everything you need to be part of the club.
+                Get to know the programs we work with and visit their dedicated
+                sites for team information and updates.
               </p>
             </div>
-            <div className="coming-list" aria-label="Coming soon">
-              <div><span>01</span> Schedules &amp; fixtures <b>Coming soon</b></div>
-              <div><span>02</span> Teams &amp; player info <b>Coming soon</b></div>
-              <div><span>03</span> Club news &amp; updates <b>Coming soon</b></div>
-              <div><span>04</span> Registration tools <b>Coming soon</b></div>
-            </div>
+            <article className="team-card" aria-labelledby="amsa-team-title">
+              <div className="team-card-mark" aria-hidden="true">
+                <span>AMSA</span>
+                <span>GIRLS</span>
+              </div>
+              <div className="team-card-content">
+                <p className="team-label">Featured program</p>
+                <h3 id="amsa-team-title">AMSA Girls Soccer</h3>
+                <p>
+                  Visit the AMSA Girls site for season schedules, team
+                  information, rankings, and program resources.
+                </p>
+                <a
+                  className="button button-red"
+                  href="https://amsagirls.hudziunited.com"
+                >
+                  Visit the AMSA Girls site <ArrowIcon />
+                </a>
+              </div>
+            </article>
+            <p className="teams-note">
+              Additional team details will be added as they are confirmed.
+            </p>
           </div>
         </section>
 
@@ -206,7 +172,10 @@ export default function Home() {
             <h2 id="contact-title">Be part of<br />what&apos;s next.</h2>
           </div>
           <div className="contact-details">
-            <p>Want to learn more or get involved? We&apos;d love to hear from you.</p>
+            <p>
+              Want to learn more about our teams or get involved? We&apos;d love
+              to hear from you.
+            </p>
             <a className="email-link" href="mailto:info@hudziunited.com">
               info@hudziunited.com <ArrowIcon />
             </a>
@@ -224,14 +193,7 @@ export default function Home() {
         </section>
       </main>
 
-      <footer className="site-footer">
-        <a className="footer-brand" href="#home">
-          <ClubMark small />
-          <span>HUDZI <b>UNITED</b></span>
-        </a>
-        <p>Growing together. Playing as one.</p>
-        <span className="copyright">© {year} Hudzi United. All rights reserved.</span>
-      </footer>
+      <SiteFooter />
     </>
   );
 }

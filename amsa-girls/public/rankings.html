@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0A2240">
+  <title>Power rankings | AMSA Girls Soccer</title>
+  <link rel="icon" type="image/jpeg" href="assets/brand/amsa-eagles-logo.jpeg">
+  <link rel="stylesheet" href="assets/site.css">
+  <script defer src="assets/data.js"></script>
+  <script defer src="assets/site.js"></script>
+</head>
+<body data-page="rankings">
+  <header class="site-header">
+    <a class="brand" href="/" aria-label="AMSA Womens Soccer home"><img class="brand-mark" src="assets/brand/amsa-eagles-logo.jpeg" alt="" aria-hidden="true"></a>
+    <div class="header-center">
+      <div class="header-title"><strong>AMSA Womens Soccer</strong><small>2026–27 season</small></div>
+      <nav class="main-nav" aria-label="Main navigation">
+      <a href="/" data-nav="home">Home</a><a href="schedule.html" data-nav="schedule">Schedule</a><a href="roster.html" data-nav="roster">Roster</a><a href="rankings.html" data-nav="rankings">Power rankings</a><a href="handbook.html" data-nav="handbook">Handbook</a><a href="resources.html" data-nav="resources">Program resources</a><a href="coach-printables.html" data-nav="printables">Coach printables</a>
+      </nav>
+    </div>
+    <img class="season-mark" src="assets/brand/protect-the-nest-2026-27.png" alt="AMSA Protect the Nest 2026-27 soccer crest">
+  </header>
+  <main class="page-wrap">
+    <section class="page-hero rankings-hero" aria-labelledby="page-heading">
+      <div class="page-hero-heading"><h1 id="page-heading" class="page-hero-title">Power rankings</h1><p class="page-hero-refresh"></p></div>
+      <div class="page-hero-copy">
+        <p>Choose current MIAA rankings or review AMSA's season-by-season ranking history.</p>
+      </div>
+      <div class="page-hero-controls intro-actions">
+        <label class="select-field"><span class="visually-hidden">Choose power rankings view</span><select id="ranking-view"><option value="current" selected>Current</option><option value="historic">Historic</option></select></label>
+        <a class="button button-secondary ranking-current-control" data-ranking-current-control href="https://cm.telegram.com/highschool-scores?season=202627&amp;type=standings&amp;sport=girls-soccer" target="_blank" rel="noopener noreferrer">T&amp;G girls soccer standings <span aria-hidden="true">↗</span></a>
+        <a class="button button-secondary ranking-current-control" data-ranking-current-control id="division-four-ranking-open" href="https://www.miaa.net/sites/default/files/2026-11/power-rankings-fall-2026-girls-soccer-division-4-final.pdf#page=1&amp;zoom=page-width&amp;view=FitH" target="_blank" rel="noopener noreferrer">Division 4 Power Rankings <span aria-hidden="true">↗</span></a>
+      </div>
+      <img class="page-hero-mark" src="assets/brand/protect-the-nest-2026-27.png" alt="" aria-hidden="true">
+    </section>
+    <section class="panel ranking-summary ranking-view-panel" id="ranking-summary" data-ranking-view-panel="current"></section>
+    <section class="panel document-panel standings-panel ranking-view-panel" id="league-standings" data-ranking-view-panel="current" aria-label="Telegram and Gazette league standings"></section>
+    <section class="panel document-panel ranking-view-panel" data-ranking-view-panel="current">
+      <div class="document-toolbar">
+        <div>
+          <p class="eyebrow">MIAA power rankings</p>
+          <h2 id="live-ranking-title">Division 4 · Rankings</h2>
+        </div>
+        <label class="select-field"><span class="visually-hidden">Choose power-ranking division</span><select id="live-division"><option value="1">Division 1</option><option value="2">Division 2</option><option value="3">Division 3</option><option value="4" selected>Division 4</option><option value="5">Division 5</option></select></label>
+        <a class="button button-primary" id="live-ranking-open" href="https://www.miaa.net/sites/default/files/2026-11/power-rankings-fall-2026-girls-soccer-division-4-final.pdf#page=1&amp;zoom=page-width&amp;view=FitH" target="_blank" rel="noopener noreferrer">Open live PDF <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="ranking-html-document" id="ranking-html-document" aria-live="polite"></div>
+      <p class="data-note">HTML ranking data is refreshed with the site snapshot. Use “Open live PDF” for the latest MIAA document.</p>
+    </section>
+    <section class="panel document-panel ranking-history-panel ranking-view-panel" data-ranking-view-panel="historic" aria-labelledby="historic-ranking-title" hidden>
+      <div class="document-toolbar">
+        <div>
+          <p class="eyebrow">AMSA year-over-year</p>
+          <h2 id="historic-ranking-title">Historic Power Rankings</h2>
+        </div>
+      </div>
+      <div class="table-scroll ranking-history-scroll" role="region" aria-label="AMSA historic MIAA power rankings" tabindex="0">
+        <table class="data-table ranking-history-table">
+          <caption class="visually-hidden">AMSA girls soccer MIAA power rankings by season</caption>
+          <thead><tr><th scope="col">Year</th><th scope="col">Division</th><th scope="col">Ranking</th><th scope="col">W-L-T</th><th scope="col">Score Diff</th><th scope="col">Opp Rank</th><th scope="col">Final Rating</th></tr></thead>
+          <tbody id="historic-ranking-rows"></tbody>
+        </table>
+      </div>
+      <p class="data-note" id="historic-ranking-note"></p>
+    </section>
+  </main>
+  <footer class="site-footer"><span class="footer-brand"><img src="assets/brand/amsa-eagles-logo.jpeg" alt="" aria-hidden="true">AMSA Girls Soccer · 2026–27</span><span>Live rankings provided by MIAA</span></footer>
+</body>
+</html>

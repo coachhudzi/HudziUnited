@@ -5,13 +5,13 @@ const siteUrl = "https://hudziunited.com";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: "Hudzi United | Official Website Launching Soon",
+  title: "Hudzi United | Teams, Coaches & Community",
   description:
-    "A new chapter in football is on the way. Hudzi United is building a club around youth development, teamwork, community, and excellence in Marlborough, Massachusetts.",
+    "Hudzi United showcases the teams it coaches and supports in Marlborough, Massachusetts. Explore AMSA Girls Soccer and meet the coaches behind Hudzi United.",
   openGraph: {
-    title: "Hudzi United | Official Website Launching Soon",
+    title: "Hudzi United | Teams, Coaches & Community",
     description:
-      "A new chapter in football is on the way. Meet Hudzi United, coming soon to Marlborough, Massachusetts.",
+      "Explore the teams Hudzi United coaches and supports, starting with AMSA Girls Soccer in Marlborough, Massachusetts.",
     url: siteUrl,
     siteName: "Hudzi United",
     locale: "en_US",
@@ -19,9 +19,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary",
-    title: "Hudzi United | Official Website Launching Soon",
+    title: "Hudzi United | Teams, Coaches & Community",
     description:
-      "A new chapter in football is on the way. Hudzi United is coming soon to Marlborough, Massachusetts.",
+      "Explore the teams Hudzi United coaches and supports, starting with AMSA Girls Soccer.",
   },
   icons: {
     icon: "/favicon.svg",

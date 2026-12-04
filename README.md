@@ -1,6 +1,6 @@
-# Hudzi United — Coming Soon
+# Hudzi United Website
 
-A responsive launch site for Hudzi United in Marlborough, Massachusetts, plus a separate coming-soon site for AMSA Girls. Both are built with Next.js 16, TypeScript, Tailwind CSS, and the App Router, and export static files for Cloudflare Pages.
+A responsive Hudzi United website showcasing the teams it coaches and supports, plus a separate AMSA Girls soccer site. The main site has one internal page, **Get to know us**, for coach and founder profiles. Both apps use Next.js 16 and export static files for Cloudflare Pages. The AMSA site preserves its original HTML, CSS, JavaScript, and downloadable program documents.
 
 ## What you need
 
@@ -39,7 +39,7 @@ The Hudzi United production build is written to the root `out/` folder.
 
 ### Preview the AMSA Girls site
 
-The AMSA Girls site is a separate Next.js app inside `amsa-girls/`. To run it locally:
+The AMSA Girls site is a separate Next.js app inside `amsa-girls/`. Its homepage uses the legacy site's original page markup, while the schedule, roster, rankings, handbook, resources, printables, and player profile are served as static pages. To run it locally:
 
 ```bash
 cd amsa-girls
@@ -49,12 +49,20 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000). Stop the local server with `Ctrl+C`.
 
+The AMSA app's production files are written to `amsa-girls/out/`. Its Cloudflare Pages project uses `amsa-girls` as the root directory and `out` as the build output directory.
+
+AMSA's documents are stored under `amsa-girls/public/` so they are included in the static deployment:
+
+- `YearOverYearDocuments/` — handbook and scholarship Word documents
+- `26-27/PDFs/` — coach printables
+- `26-27/Resources/` — program flyer
+
 ## 2. Put the project in a GitHub repository
 
 1. Sign in to [GitHub](https://github.com/) and select **New repository**.
 2. Name it `hudzi-united-website`. Choose **Private** or **Public** according to your preference. Do not initialize it with a README because this folder already contains one.
 3. In VS Code, open **Source Control** (the branch icon), choose **Initialize Repository**, and stage the project files.
-4. Commit the files with a message such as `Create Hudzi United coming soon site`.
+4. Commit the files with a message such as `Showcase Hudzi United teams and coaches`.
 5. Choose **Publish to GitHub** and select the repository you just created. Sign in to GitHub if VS Code asks.
 6. Confirm the first push is on the `main` branch. In VS Code, you can use **… → Push** whenever you want to send later changes.
 
@@ -129,12 +137,21 @@ Email Routing forwards incoming messages; it is **not** a full mailbox and does 
 
 ```text
 app/
+  components/
+    site-chrome.tsx  Shared navigation, club mark, and footer
+  get-to-know-us/
+    page.tsx         Coaches and founders page
   globals.css       Site styles and responsive layouts
   layout.tsx        Root layout and SEO/social metadata
-  page.tsx          Coming-soon page
+  page.tsx          Main team showcase
 amsa-girls/
-  app/              Independent AMSA Girls coming-soon site
-  public/           Subsite favicon
+  app/              AMSA Next.js homepage and metadata
+  legacy/           Source homepage markup
+  public/
+    assets/         AMSA styles, scripts, data, and images
+    *.html          AMSA schedule, roster, rankings, and resource pages
+    26-27/          AMSA PDFs
+    YearOverYearDocuments/  AMSA Word documents
 public/
   favicon.svg       Hudzi United crest favicon
 .github/
