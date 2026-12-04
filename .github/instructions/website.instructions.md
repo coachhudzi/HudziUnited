@@ -1,5 +1,5 @@
 ---
-applyTo: "app/**/*.{ts,tsx,css}"
+applyTo: "{app,amsa-girls/app}/**/*.{ts,tsx,css}"
 ---
 
 # Website-specific guidance

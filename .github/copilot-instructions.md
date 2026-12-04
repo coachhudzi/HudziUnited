@@ -1,6 +1,6 @@
 # Hudzi United project instructions
 
-- This repository contains the Hudzi United public website, built with Next.js 15, TypeScript, Tailwind CSS, and the App Router.
+- This repository contains the Hudzi United public website, built with Next.js 16, TypeScript, Tailwind CSS, and the App Router.
 - Keep the experience welcoming, clear, mobile-first, accessible, and consistent with the club colors: navy `#0A2240`, gold `#D4AF37`, and white.
 - Prefer small, focused changes that preserve the current static-export deployment to Cloudflare Pages. The production build must write deployable files to `out/`.
 - Use semantic HTML, descriptive link text, keyboard-visible focus states, and reduced-motion support. Do not add a dependency for functionality that can be handled with existing platform features.

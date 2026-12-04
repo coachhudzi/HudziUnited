@@ -1,6 +1,6 @@
 # Hudzi United — Coming Soon
 
-A responsive, single-page launch site for Hudzi United in Marlborough, Massachusetts. It is built with Next.js 15, TypeScript, Tailwind CSS, and the App Router. The production build is a static website that Cloudflare Pages can host.
+A responsive launch site for Hudzi United in Marlborough, Massachusetts, plus a separate coming-soon site for AMSA Girls. Both are built with Next.js 16, TypeScript, Tailwind CSS, and the App Router, and export static files for Cloudflare Pages.
 
 ## What you need
 
@@ -35,7 +35,19 @@ npm run lint
 npm run build
 ```
 
-The production build is written to the `out/` folder.
+The Hudzi United production build is written to the root `out/` folder.
+
+### Preview the AMSA Girls site
+
+The AMSA Girls site is a separate Next.js app inside `amsa-girls/`. To run it locally:
+
+```bash
+cd amsa-girls
+npm install
+npm run dev
+```
+
+Open [http://localhost:3000](http://localhost:3000). Stop the local server with `Ctrl+C`.
 
 ## 2. Put the project in a GitHub repository
 
@@ -63,6 +75,20 @@ If Git or GitHub asks you to identify yourself, configure your name and email in
 5. Select **Save and Deploy**. Cloudflare will build the site and give you a preview URL ending in `pages.dev`.
 
 This project uses Next.js static export (`output: "export"`). Use `npm run build` and `out` as the output directory; do not use the older `next export` command.
+
+### Deploy the AMSA Girls subsite
+
+The AMSA Girls site is a separate app and needs its own Cloudflare Pages project:
+
+1. Create another Pages project and connect the same `coachhudzi/HudziUnited` GitHub repository.
+2. Set the **Production branch** to `main`.
+3. Use **Next.js (Static HTML Export)** as the framework preset, **`npm run build`** as the build command, and **`out`** as the build output directory.
+4. Expand **Root directory (advanced)** and set it to `amsa-girls`. This tells Cloudflare to build the app in its own folder rather than the Hudzi United homepage.
+5. Add the build environment variable `NODE_VERSION` with value `22` if the project does not already use that Node version.
+6. Save and deploy. Cloudflare will give this separate project its own `pages.dev` preview address.
+7. In the new project's **Custom domains** settings, add `amsagirls.hudziunited.com` after the `hudziunited.com` domain has been added to the same Cloudflare account and its DNS is active.
+
+Do not add `amsagirls.hudziunited.com` as a custom domain to the main Hudzi United Pages project; that would show the main site's content instead of the AMSA Girls subsite. Each Pages project can deploy from the same GitHub repository and automatically redeploy from `main`.
 
 ## 4. Connect `hudziunited.com`
 
@@ -106,6 +132,9 @@ app/
   globals.css       Site styles and responsive layouts
   layout.tsx        Root layout and SEO/social metadata
   page.tsx          Coming-soon page
+amsa-girls/
+  app/              Independent AMSA Girls coming-soon site
+  public/           Subsite favicon
 public/
   favicon.svg       Hudzi United crest favicon
 .github/
