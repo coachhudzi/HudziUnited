@@ -816,7 +816,7 @@
     ` : "";
     container.innerHTML = `
       <section class="page-hero profile-hero" aria-labelledby="player-heading">
-        <div class="page-hero-heading"><h1 id="player-heading" class="page-hero-title">${escapeHtml(player.name)}</h1><p class="page-hero-refresh"></p></div>
+        <div class="page-hero-heading"><a class="hudzi-subsite-link" href="https://hudziunited.com/">A Hudzi United Subsite</a><h1 id="player-heading" class="page-hero-title">${escapeHtml(player.name)}</h1><p class="page-hero-refresh"></p></div>
         <nav class="breadcrumb profile-breadcrumb" aria-label="Breadcrumb"><a href="roster.html">Roster</a><span aria-hidden="true">/</span><span>Player profile</span></nav>
         <div class="profile-avatar" aria-hidden="true">${escapeHtml(initials(player))}</div>
         <div class="profile-copy"><div class="profile-meta">

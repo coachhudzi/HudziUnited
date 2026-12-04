@@ -147,6 +147,19 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   grid-row: 1;
   text-align: center;
 }
+.hudzi-subsite-link {
+  display: inline-block;
+  margin: 0 0 7px;
+  color: #d8e2e9;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .03em;
+  text-decoration: underline;
+  text-decoration-color: rgba(216, 226, 233, .55);
+  text-underline-offset: 3px;
+}
+.hudzi-subsite-link:hover { color: #fff; text-decoration-color: #fff; }
+.home-hero-top .hudzi-subsite-link { margin-bottom: 6px; }
 .page-hero-heading .page-hero-title, .home-hero-top .eyebrow {
   margin: 0 0 3px;
   color: var(--eagle-orange);
