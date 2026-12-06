@@ -35,3 +35,9 @@ This changelog records changes to the AMSA Girls app. Versions follow Semantic V
 
 - Configured all four 75% coverage thresholds so test runs fail if coverage regresses below target.
 - Added AMSA typecheck, lint, syntax, coverage, and static-build checks to the shared GitHub Actions workflow.
+
+## 1.1.5 — 2026-12-06
+
+- Reached 100% statements, branches, functions, and lines coverage for maintained executable code.
+- Removed two unreachable fallback branches from homepage stat rendering.
+- Raised local and CI coverage thresholds to 100%; the data-only payload remains excluded and smoke-tested.

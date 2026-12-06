@@ -164,7 +164,7 @@
         label: "League Record / Place",
         labelSecondary: "CMAC-D",
         value: amsaStanding
-          ? `${formatRecord(amsaStanding.league)} <span class="stat-rank-inline">/ ${standingsPlace > 0 ? ordinal(standingsPlace) : "place unavailable"}</span>`
+          ? `${formatRecord(amsaStanding.league)} <span class="stat-rank-inline">/ ${ordinal(standingsPlace)}</span>`
           : "Unavailable",
         detailHtml: standings?.url
           ? `<a href="${escapeHtml(standings.url)}" target="_blank" rel="noopener noreferrer">T&amp;G Standings <span aria-hidden="true">↗</span></a>`
@@ -181,8 +181,8 @@
         detailHtml: `<span class="stat-detail-link">${escapeHtml(goalsForPerGame)} GF / game · ${escapeHtml(goalsAgainstPerGame)} GA / game</span>`
       }
     ];
-    document.getElementById("season-summary").innerHTML = values.map(({ label, labelSecondary, value, detail, detailHtml }) => `
-      <article class="stat-card${label === "Goals" ? " stat-goals" : ""}"><span class="stat-label">${escapeHtml(label)}${labelSecondary ? `<br>${escapeHtml(labelSecondary)}` : ""}</span><strong class="stat-value">${value}</strong><span class="stat-detail">${detailHtml || escapeHtml(detail)}</span></article>
+    document.getElementById("season-summary").innerHTML = values.map(({ label, labelSecondary, value, detailHtml }) => `
+      <article class="stat-card${label === "Goals" ? " stat-goals" : ""}"><span class="stat-label">${escapeHtml(label)}${labelSecondary ? `<br>${escapeHtml(labelSecondary)}` : ""}</span><strong class="stat-value">${value}</strong><span class="stat-detail">${detailHtml}</span></article>
     `).join("");
     const now = new Date();
     now.setHours(0, 0, 0, 0);

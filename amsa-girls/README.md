@@ -60,6 +60,6 @@ Use only authorized data sources. Keep credentials and private player/family inf
 
 ## Testing status
 
-The target is at least 75% statements, branches, functions, and lines coverage for maintained executable code. The latest Vitest report measures 90.12% statements, 76.50% branches, 89.67% functions, and 92.34% lines; all four meet the target. Coverage includes the Next.js app and `public/assets/site.js`. The data-only `public/assets/data.js` payload is excluded from executable-code coverage and separately checked by a collection-shape smoke test. Renderer and interaction tests use fictional player data. See [`tests/README.md`](./tests/README.md) for commands and detailed results.
+The target is 100% statements, branches, functions, and lines coverage for maintained executable code. The latest Vitest report measures 100% for all four metrics. Coverage includes the Next.js app and `public/assets/site.js`. The data-only `public/assets/data.js` payload is excluded from executable-code coverage and separately checked by a collection-shape smoke test. Renderer and interaction tests use fictional player data. See [`tests/README.md`](./tests/README.md) for commands and detailed results.
 
-Vitest enforces the 75% minimum locally and in GitHub Actions. The repository's `main` branch must require both the Hudzi United and AMSA Girls status checks before merging; see the [repository CI and branch protection guide](../README.md#5-ci-checks-and-protecting-main).
+Vitest enforces 100% coverage locally and in GitHub Actions. The repository's `main` branch must require both the Hudzi United and AMSA Girls status checks before merging; see the [repository CI and branch protection guide](../README.md#5-ci-checks-and-protecting-main).

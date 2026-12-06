@@ -32,3 +32,9 @@ This log records changes to AMSA unit tests, test fixtures, and coverage configu
 
 - Added enforced 75% thresholds for statements, branches, functions, and lines.
 - Added the coverage command to the GitHub Actions workflow for AMSA pull requests and production-branch pushes.
+
+## 1.1.5 — 2026-12-06
+
+- Added fictional edge-case coverage for missing homepage markup, sparse roster records, empty career statistics, and season-specific roster search.
+- Reached 100% statements, branches, functions, and lines coverage; updated the reports and Vitest thresholds to enforce 100%.
+- Documented that only the data-only `public/assets/data.js` payload is excluded and separately smoke-tested.
