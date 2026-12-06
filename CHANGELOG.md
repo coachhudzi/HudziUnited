@@ -23,10 +23,18 @@ This changelog records project-level changes. Versions follow Semantic Versionin
 ## 1.1.2 — 2026-12-06
 
 - Added focused tests for the founders page, dynamic footer year, root layout, SEO metadata, and interior navigation styling.
-- Updated the main app's measured coverage baseline and test documentation.
+- Verified the main app at 100% statements, branches, functions, and lines across maintained `app/` source; documented the four-test result.
 
 ## 1.1.3 — 2026-12-06
 
 - Added 75% minimum coverage thresholds for statements, branches, functions, and lines.
 - Added GitHub Actions quality checks for both apps on pull requests and pushes to `main`.
 - Documented the required GitHub branch rule needed to gate Cloudflare production deployments.
+- Strengthened workspace and project guidance, review/creation skills, and the commit agent to record changes in both changelogs and use repository history for complete work summaries.
+
+## 1.1.4 — 2026-12-06
+
+- Updated GitHub publishing guidance to use feature branches and pull requests, with Cloudflare production deployment triggered by merges to `main`.
+- Documented the authorized end-to-end Commit and Push agent workflow, including merge only after required checks and reviews pass.
+- Documented secure Windows OpenSSH Agent usage without storing SSH passphrases.
+- Clarified the distinct Hudzi and AMSA coverage thresholds and the required checks for website changes.

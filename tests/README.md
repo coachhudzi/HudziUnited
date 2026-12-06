@@ -11,15 +11,15 @@ The HTML report is written to `coverage/index.html` and is ignored by Git. Cover
 
 ## Latest measurement
 
-The four current tests cover the homepage, founders page, layout, and metadata. The latest report meets the 75% target:
+The four passing tests cover the homepage, founders page, layout, and metadata. The latest report is:
 
-| Metric | Baseline | Target |
+| Metric | Current | Required minimum |
 | --- | ---: | ---: |
-| Statements | 100% | 75% |
-| Branches | 100% | 75% |
-| Functions | 100% | 75% |
-| Lines | 100% | 75% |
+| Statements | 100% (16/16) | 75% |
+| Branches | 100% (6/6) | 75% |
+| Functions | 100% (9/9) | 75% |
+| Lines | 100% (16/16) | 75% |
 
-This is a measured passing report for the current app source. Vitest and the GitHub Actions workflow fail if any metric falls below 75%. Configure the `main` branch rule to require both app status checks before merging. Do not use real student/player details or private data in fixtures.
+This is a measured passing report for the current app source. Vitest and the GitHub Actions workflow fail if any metric falls below 75%. The Hudzi main app currently measures 100%; the AMSA app enforces a 100% target. Configure `main` to require both app status checks before merging; see the project README's CI section. Do not use real student/player details or private data in fixtures.
 
 Update [`CHANGELOG.md`](./CHANGELOG.md) whenever the suite or coverage rules change.

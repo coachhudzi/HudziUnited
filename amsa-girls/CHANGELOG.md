@@ -41,3 +41,9 @@ This changelog records changes to the AMSA Girls app. Versions follow Semantic V
 - Reached 100% statements, branches, functions, and lines coverage for maintained executable code.
 - Removed two unreachable fallback branches from homepage stat rendering.
 - Raised local and CI coverage thresholds to 100%; the data-only payload remains excluded and smoke-tested.
+- Strengthened app guidance so future changes are logged in the correct changelogs and work summaries inspect all relevant project history.
+
+## 1.1.6 — 2026-12-06
+
+- Updated AMSA project guidance to authorize the routine end-to-end Commit and Push workflow, including pull requests and merging only after required checks and reviews pass.
+- Clarified branch-protection, SSH credential-safety, and app-specific validation requirements.
