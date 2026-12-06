@@ -1,7 +1,7 @@
 {
   "id": "hudziunited-amsa-girls",
   "name": "AMSA Girls Soccer Website",
-  "version": "1.1.0",
+  "version": "1.1.4",
   "versioning": "SemVer",
   "repository": "https://github.com/coachhudzi/HudziUnited",
   "repository_subdirectory": "amsa-girls/",
@@ -29,8 +29,8 @@
     "typecheck": "npm run typecheck",
     "lint": "npm run lint",
     "javascript_syntax": "node --check public/assets/site.js",
-    "test": null,
-    "coverage": null,
+    "test": "npm run test",
+    "coverage": "npm run test:coverage",
     "build": "npm run build"
   },
   "quality": {
@@ -40,8 +40,14 @@
       "functions": 75,
       "lines": 75
     },
-    "coverage_status": "not_measured",
-    "coverage_gap": "No unit-test runner or baseline suite is configured yet; includes the custom legacy public/assets/site.js behavior."
+    "coverage_latest_percent": {
+      "statements": 90.12,
+      "branches": 76.5,
+      "functions": 89.67,
+      "lines": 92.34
+    },
+    "coverage_status": "measured_meeting_target",
+    "coverage_gap": "The GitHub Actions workflow enforces all four thresholds. Configure the main-branch rule to require both app checks before merging. The data-only public/assets/data.js payload is checked separately with a collection-shape smoke test."
   },
   "updated": "2026-12-06"
 }

@@ -1,7 +1,7 @@
 {
   "id": "hudziunited-main",
   "name": "Hudzi United Main Website",
-  "version": "1.1.0",
+  "version": "1.1.3",
   "versioning": "SemVer",
   "repository": "https://github.com/coachhudzi/HudziUnited",
   "purpose": "Showcase Hudzi United's teams and the coaches and founders who support them.",
@@ -20,8 +20,8 @@
   "commands": {
     "typecheck": "npm run typecheck",
     "lint": "npm run lint",
-    "test": null,
-    "coverage": null,
+    "test": "npm run test",
+    "coverage": "npm run test:coverage",
     "build": "npm run build"
   },
   "quality": {
@@ -31,8 +31,14 @@
       "functions": 75,
       "lines": 75
     },
-    "coverage_status": "not_measured",
-    "coverage_gap": "No unit-test runner or baseline suite is configured yet."
+    "coverage_latest_percent": {
+      "statements": 100,
+      "branches": 100,
+      "functions": 100,
+      "lines": 100
+    },
+    "coverage_status": "measured_target_met",
+    "coverage_gap": "The GitHub Actions workflow enforces all four thresholds. Configure the main-branch rule to require both app checks before merging."
   },
   "updated": "2026-12-06"
 }

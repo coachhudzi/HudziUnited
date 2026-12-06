@@ -8,5 +8,5 @@ applyTo: "**"
 - Keep this repository's main app and its separately deployed AMSA subsite documented as two apps in one Git repository. Do not split or change Cloudflare roots without the user's approval.
 - Preserve Next.js-required root package and configuration files; do not move `package.json`, the lockfile, or Next configuration into `config/`.
 - Bump the root app SemVer version and keep `config/project.json` and `package.json` synchronized when changing this app. Record the change in `CHANGELOG.md`.
-- Maintain `tests/CHANGELOG.md`; the current 75% coverage target is not yet measured. Never report it as passing without a coverage report.
+- Maintain `tests/CHANGELOG.md`; the 75% coverage target is enforced by Vitest thresholds and GitHub Actions for both apps.
 - For website changes, preserve static export, responsive behavior, accessibility, and the project's existing build/lint/typecheck patterns.

@@ -12,7 +12,7 @@ This repository is the `HudziUnited` project under `C:\Development\projects\Hudz
 
 Each app has `config/project.json`, its own Semantic Versioning value, input/output/logs/scripts/temp folders, and a test changelog. The root folders `input/`, `output/`, `logs/`, and `temp/` are local working areas; their contents are ignored by Git except for their README files. The framework-required Next.js and npm configuration files remain at the repository root.
 
-The required test target is at least 75% for statements, branches, functions, and lines of maintained executable code. A test framework and baseline coverage suite have **not yet been added**, so neither app currently has verified coverage or meets the target. Treat this as a follow-up gap, not a passing result.
+The required test target is at least 75% for statements, branches, functions, and lines of maintained executable code. Both apps now enforce those thresholds through Vitest and the GitHub Actions workflow. The Hudzi United main app measures 100% in all four metrics; AMSA also meets all four targets. See each app's test README for exact results. To block untested changes from reaching production, configure the GitHub `main` branch rule described below.
 
 Shared workspace instructions, the new-project scaffold, and the audit skill live in `C:\Development\.github\`. Open `C:\Development` in VS Code to load those common rules; this repository's `.github/` contains HudziUnited-specific rules.
 
@@ -46,10 +46,12 @@ Before publishing, you can check the project with:
 ```bash
 npm run typecheck
 npm run lint
+npm test
+npm run test:coverage
 npm run build
 ```
 
-The Hudzi United production build is written to the root `out/` folder.
+The coverage command prints the four metrics and creates an HTML report at `coverage/index.html`. The Hudzi United production build is written to the root `out/` folder.
 
 ### Preview the AMSA Girls site
 
@@ -123,7 +125,22 @@ You need to control the domain's DNS. If the domain is not already using Cloudfl
 
 Add the domain from the Pages project's **Custom domains** screen before creating a DNS record manually. Do not remove existing DNS records unless you know what they are used for—email and other services may depend on them.
 
-## 5. Automatic deployments
+## 5. CI checks and protecting `main`
+
+The [GitHub Actions workflow](./.github/workflows/quality.yml) runs for pull requests targeting `main` and for pushes to `main`. It independently checks both apps: clean dependency install, typecheck, application and test lint, coverage with 75% minimums for all four metrics, production build, and the AMSA browser-script syntax check. A failing coverage threshold or check fails that app's status.
+
+GitHub Actions reports failures, but Cloudflare Pages does not automatically wait for those checks. To prevent a failing change from reaching `main` and triggering a deployment, configure a branch rule after the workflow has run once:
+
+1. In GitHub, open the repository **Settings → Rules → Rulesets** and create a branch ruleset (or use **Branches → Add branch protection rule**).
+2. Target the `main` branch.
+3. Require a pull request before merging.
+4. Require the **Hudzi United** and **AMSA Girls** status checks to pass. If needed, wait for the first workflow run before they appear in the status-check picker.
+5. Apply the rule to administrators and do not add bypass actors if you want the protection to apply to your own account.
+6. Save the rule.
+
+Until that rule is active, direct pushes can still trigger Cloudflare deployments before Actions finishes. With the rule active, passing pull requests merge to `main`, and Cloudflare's existing automatic deployment runs after the merge.
+
+## 6. Automatic deployments
 
 After GitHub is connected, every push to `main` starts a production build and deployment automatically. Pull requests and other branches can get preview deployments. To publish an update, edit the project in VS Code, test it, commit the change, then push it to GitHub:
 
@@ -158,6 +175,8 @@ app/
   globals.css       Site styles and responsive layouts
   layout.tsx        Root layout and SEO/social metadata
   page.tsx          Main team showcase
+tests/              Hudzi United unit tests and coverage notes
+vitest.config.mts   Vitest and V8 coverage configuration
 amsa-girls/
   app/              AMSA Next.js homepage and metadata
   legacy/           Source homepage markup

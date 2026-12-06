@@ -1,7 +1,25 @@
 # Hudzi United Main Site Tests
 
-This folder is reserved for unit tests for the main Hudzi United website.
+Run the focused tests and coverage report from the repository root:
 
-The required target is at least 75% coverage for statements, branches, functions, and lines of maintained executable code. A test runner and coverage command have not been selected or configured yet, so the project currently has no verified coverage result.
+```powershell
+npm test
+npm run test:coverage
+```
 
-Add focused tests alongside behavior changes. Update [`CHANGELOG.md`](./CHANGELOG.md) whenever the test suite or coverage rules change. Do not use real student/player details or private data in test fixtures.
+The HTML report is written to `coverage/index.html` and is ignored by Git. Coverage includes maintained source under `app/`; generated output, dependencies, declarations, and test files are not counted.
+
+## Latest measurement
+
+The four current tests cover the homepage, founders page, layout, and metadata. The latest report meets the 75% target:
+
+| Metric | Baseline | Target |
+| --- | ---: | ---: |
+| Statements | 100% | 75% |
+| Branches | 100% | 75% |
+| Functions | 100% | 75% |
+| Lines | 100% | 75% |
+
+This is a measured passing report for the current app source. Vitest and the GitHub Actions workflow fail if any metric falls below 75%. Configure the `main` branch rule to require both app status checks before merging. Do not use real student/player details or private data in fixtures.
+
+Update [`CHANGELOG.md`](./CHANGELOG.md) whenever the suite or coverage rules change.

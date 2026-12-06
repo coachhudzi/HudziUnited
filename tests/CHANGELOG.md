@@ -10,3 +10,18 @@ This log records changes to unit tests, test fixtures, and coverage configuratio
 
 - Documented the required minimum of 75% statements, branches, functions, and lines coverage.
 - No unit tests were added and coverage is not measured yet. This remains an explicit project-audit gap.
+
+## 1.1.1 — 2026-12-06
+
+- Configured Vitest 4 with V8 coverage and added a Hudzi United homepage smoke test.
+- Recorded the initial per-metric coverage baseline; the 75% target is not yet met.
+
+## 1.1.2 — 2026-12-06
+
+- Added tests for founder content, the interior header variant, dynamic footer year, root layout markup, and page metadata.
+- Re-measured the main app's coverage after the new tests.
+
+## 1.1.3 — 2026-12-06
+
+- Configured Vitest to fail when any of the four coverage metrics falls below 75%.
+- Added both-app GitHub Actions checks for typechecking, lint, test coverage, and static production builds.
