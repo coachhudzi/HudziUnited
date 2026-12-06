@@ -73,22 +73,41 @@ AMSA's documents are stored under `amsa-girls/public/` so they are included in t
 - `26-27/PDFs/` — coach printables
 - `26-27/Resources/` — program flyer
 
-## 2. Put the project in a GitHub repository
+## 2. GitHub repository setup
 
-1. Sign in to [GitHub](https://github.com/) and select **New repository**.
-2. Name it `hudzi-united-website`. Choose **Private** or **Public** according to your preference. Do not initialize it with a README because this folder already contains one.
-3. In VS Code, open **Source Control** (the branch icon), choose **Initialize Repository**, and stage the project files.
-4. Commit the files with a message such as `Showcase Hudzi United teams and coaches`.
-5. Choose **Publish to GitHub** and select the repository you just created. Sign in to GitHub if VS Code asks.
-6. Confirm the first push is on the `main` branch. In VS Code, you can use **… → Push** whenever you want to send later changes.
+The existing GitHub repository is [`coachhudzi/HudziUnited`](https://github.com/coachhudzi/HudziUnited). Do not create a duplicate repository or change the configured remote. If you need a fresh local copy, clone the existing repository:
+
+```powershell
+git clone git@github.com:coachhudzi/HudziUnited.git
+cd HudziUnited
+npm install
+```
+
+Keep `main` as the production branch. For ongoing changes, work on a feature branch and open a pull request to `main` as described in the automatic deployment section. Do not push directly to protected `main`.
 
 If Git or GitHub asks you to identify yourself, configure your name and email in VS Code's terminal as Git requests. Never put passwords, API keys, or other secrets in this repository.
+
+### Avoid repeated SSH passphrase prompts
+
+The SSH prompt asks for the private key's passphrase. Do not save it in a screenshot, script, or project file. Windows OpenSSH Agent can keep the unlocked key in memory so you usually enter the passphrase once per Windows session:
+
+```powershell
+# Run these service commands in PowerShell as Administrator.
+Set-Service -Name ssh-agent -StartupType Automatic
+Start-Service ssh-agent
+
+# Then, in a normal PowerShell terminal, load your key.
+ssh-add "$env:USERPROFILE\.ssh\id_ed25519"
+ssh-add -l
+```
+
+The agent caches the loaded key, not the passphrase; you may need to load it again after restarting Windows. Windows Credential Manager/Git Credential Manager is for HTTPS credentials and does not replace `ssh-agent` for an SSH key.
 
 ## 3. Deploy on Cloudflare Pages
 
 1. Sign in to the [Cloudflare dashboard](https://dash.cloudflare.com/).
 2. Open **Workers & Pages**, choose **Create application → Pages → Connect to Git** (the dashboard wording may vary slightly).
-3. Connect GitHub and authorize Cloudflare to access the `hudzi-united-website` repository.
+3. Connect GitHub and authorize Cloudflare to access the `coachhudzi/HudziUnited` repository.
 4. Select the repository and configure the build:
    - **Production branch:** `main`
    - **Framework preset:** Next.js (Static HTML Export), or **None** if that preset is unavailable
@@ -127,7 +146,7 @@ Add the domain from the Pages project's **Custom domains** screen before creatin
 
 ## 5. CI checks and protecting `main`
 
-The [GitHub Actions workflow](./.github/workflows/quality.yml) runs for pull requests targeting `main` and for pushes to `main`. It independently checks both apps: clean dependency install, typecheck, application and test lint, coverage with 75% minimums for all four metrics, production build, and the AMSA browser-script syntax check. A failing coverage threshold or check fails that app's status.
+The [GitHub Actions workflow](./.github/workflows/quality.yml) runs for pull requests targeting `main` and for pushes to `main`. It independently checks both apps: clean dependency install, typecheck, application and test lint, coverage with 75% minimums for Hudzi and 100% minimums for AMSA across all four metrics, production build, and the AMSA browser-script syntax check. A failing coverage threshold or check fails that app's status.
 
 GitHub Actions reports failures, but Cloudflare Pages does not automatically wait for those checks. To prevent a failing change from reaching `main` and triggering a deployment, configure a branch rule after the workflow has run once:
 
@@ -142,15 +161,18 @@ Until that rule is active, direct pushes can still trigger Cloudflare deployment
 
 ## 6. Automatic deployments
 
-After GitHub is connected, every push to `main` starts a production build and deployment automatically. Pull requests and other branches can get preview deployments. To publish an update, edit the project in VS Code, test it, commit the change, then push it to GitHub:
+After GitHub is connected, merges to `main` start a production build and deployment automatically. For safe publishing, configure `main` to require pull requests and both app checks as described in section 5. For the end-to-end assisted workflow, invoke the [HudziUnited Commit and Push agent](./.github/agents/hudziunited-commit-push.agent.md); it reviews the intended changes, runs checks, verifies changelogs, commits, pushes a feature branch, opens a PR, and merges only after required checks and reviews pass.
+
+To publish manually, use a feature branch and open a PR to `main`:
 
 ```bash
-git add .
+git switch -c feature/describe-your-change
+git add path/to/changed/files
 git commit -m "Describe your website update"
-git push origin main
+git push -u origin feature/describe-your-change
 ```
 
-Cloudflare shows the build status and deployed URL in **Workers & Pages → your project → Deployments**. If a deployment fails, open that deployment to read its build log.
+Wait for both required checks and any required reviews, then merge the PR. Cloudflare shows the build status and deployed URL in **Workers & Pages → your project → Deployments**. If a deployment fails, open that deployment to read its build log.
 
 ## Set up `info@hudziunited.com`
 
@@ -191,6 +213,7 @@ public/
   copilot-instructions.md
   instructions/     Website-specific Copilot guidance
   skills/           Reusable Hudzi United site-review skill
+  agents/           Commit-and-push workflow agent
 ```
 
 The crest is an original placeholder, not a final club logo. Social links currently lead to the platforms' home pages, not official Hudzi United accounts. Update them only after the club creates its official profiles.
