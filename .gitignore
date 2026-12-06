@@ -18,7 +18,26 @@
 
 # tooling
 /coverage/
+**/coverage/
 **/next-env.d.ts
+
+# local project data and generated scratch files
+/input/*
+!/input/README.md
+/output/*
+!/output/README.md
+/logs/*
+!/logs/README.md
+/temp/*
+!/temp/README.md
+/amsa-girls/input/*
+!/amsa-girls/input/README.md
+/amsa-girls/output/*
+!/amsa-girls/output/README.md
+/amsa-girls/logs/*
+!/amsa-girls/logs/README.md
+/amsa-girls/temp/*
+!/amsa-girls/temp/README.md
 
 # operating system and editor files
 .DS_Store

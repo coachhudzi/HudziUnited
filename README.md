@@ -2,6 +2,20 @@
 
 A responsive Hudzi United website showcasing the teams it coaches and supports, plus a separate AMSA Girls soccer site. The main site has one internal page, **Get to know us**, for coach and founder profiles. Both apps use Next.js 16 and export static files for Cloudflare Pages. The AMSA site preserves its original HTML, CSS, JavaScript, and downloadable program documents.
 
+## Project structure and quality standards
+
+This repository is the `HudziUnited` project under `C:\Development\projects\HudziUnited`. The main Hudzi site and AMSA Girls are separate Next.js apps with independent Cloudflare Pages deployments, but they currently share this Git repository. AMSA has its own project metadata and README under `amsa-girls/`; it is not a separate Git repository.
+
+- [Project changelog](./CHANGELOG.md)
+- [Unit-test changelog](./tests/CHANGELOG.md)
+- [AMSA Girls project guide](./amsa-girls/README.md)
+
+Each app has `config/project.json`, its own Semantic Versioning value, input/output/logs/scripts/temp folders, and a test changelog. The root folders `input/`, `output/`, `logs/`, and `temp/` are local working areas; their contents are ignored by Git except for their README files. The framework-required Next.js and npm configuration files remain at the repository root.
+
+The required test target is at least 75% for statements, branches, functions, and lines of maintained executable code. A test framework and baseline coverage suite have **not yet been added**, so neither app currently has verified coverage or meets the target. Treat this as a follow-up gap, not a passing result.
+
+Shared workspace instructions, the new-project scaffold, and the audit skill live in `C:\Development\.github\`. Open `C:\Development` in VS Code to load those common rules; this repository's `.github/` contains HudziUnited-specific rules.
+
 ## What you need
 
 - Node.js 20.9 or newer (the current Node.js LTS is recommended)

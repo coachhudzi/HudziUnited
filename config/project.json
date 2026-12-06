@@ -1,0 +1,38 @@
+{
+  "id": "hudziunited-main",
+  "name": "Hudzi United Main Website",
+  "version": "1.1.0",
+  "versioning": "SemVer",
+  "repository": "https://github.com/coachhudzi/HudziUnited",
+  "purpose": "Showcase Hudzi United's teams and the coaches and founders who support them.",
+  "paths": {
+    "source": "app/",
+    "shared_instructions": "C:/Development/.github/",
+    "project_instructions": ".github/",
+    "input": "input/",
+    "output": "output/",
+    "logs": "logs/",
+    "scripts": "scripts/",
+    "config": "config/",
+    "temporary": "temp/",
+    "tests": "tests/"
+  },
+  "commands": {
+    "typecheck": "npm run typecheck",
+    "lint": "npm run lint",
+    "test": null,
+    "coverage": null,
+    "build": "npm run build"
+  },
+  "quality": {
+    "unit_test_coverage_target_percent": {
+      "statements": 75,
+      "branches": 75,
+      "functions": 75,
+      "lines": 75
+    },
+    "coverage_status": "not_measured",
+    "coverage_gap": "No unit-test runner or baseline suite is configured yet."
+  },
+  "updated": "2026-12-06"
+}

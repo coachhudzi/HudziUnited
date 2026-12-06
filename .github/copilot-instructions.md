@@ -11,3 +11,8 @@
 - `info@hudziunited.com` is the intended contact address, but email forwarding/mail hosting has not been configured or verified. Social links are platform placeholders, not official club profiles.
 - Before finishing code changes, run the relevant checks. For site changes, prefer `npm run typecheck`, `npm run lint`, and `npm run build`.
 - Update `README.md` when a change affects local development, repository setup, domain/email configuration, or deployment.
+- The shared workspace policies live at `C:\Development\.github\copilot-instructions.md`. Open `C:\Development` as the VS Code workspace to load them alongside these project-specific rules.
+- Before code- or structure-changing tasks, ask focused clarifying questions and suggest worthwhile efficiency improvements. Follow the user's model-selection preference: use `gpt-6-luna` only when the host automatically selects a model and that ID is available; otherwise choose the lowest-cost suitable model. Respect an explicitly selected paid subscription model.
+- Use Semantic Versioning for each project/app, keep `config/project.json` and package/application versions synchronized, and record each version change in that project's `CHANGELOG.md`.
+- Keep a `tests/CHANGELOG.md` per project and link both changelogs from each README. The target is at least 75% statements, branches, functions, and lines coverage for maintained executable code. Never claim the target passes without a measured report; document existing gaps.
+- After code changes, summarize the request, solution, tests added or updated, check results, and the affected project's version/changelog status.
