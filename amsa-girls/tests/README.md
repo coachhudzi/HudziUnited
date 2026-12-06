@@ -13,11 +13,13 @@ The HTML report is written to `coverage/index.html` and is ignored by Git. Cover
 
 | Metric | Current | Target |
 | --- | ---: | ---: |
-| Statements | 90.12% | 75% |
-| Branches | 76.50% | 75% |
-| Functions | 89.67% | 75% |
-| Lines | 92.34% | 75% |
+| Statements | 100% | 100% |
+| Branches | 100% | 100% |
+| Functions | 100% | 100% |
+| Lines | 100% | 100% |
 
-All four metrics meet the 75% target, and Vitest is configured to fail if any metric drops below it. GitHub Actions runs this coverage check for pull requests and pushes to `main`. Tests exercise all eight page renderers, including the Next.js layout and metadata, plus focused edge cases for empty data, alternate profile/roster states, malformed league records, schedule results, and document fallbacks. Fixtures use fictional player data.
+All maintained executable code is covered: 851/851 statements, 677/677 branches, 213/213 functions, and 705/705 lines. Vitest enforces 100% for every metric locally and in GitHub Actions. Tests exercise all eight page renderers, including the Next.js layout and metadata, plus focused edge cases for empty data, alternate profile/roster states, malformed league records, schedule results, and document fallbacks. Fixtures use fictional player data.
+
+The only coverage exclusion is `public/assets/data.js`, a data-only payload with no executable behavior; a shape smoke test validates its collections. During the final coverage pass, two unreachable fallback paths were removed from `public/assets/site.js`: the standings-place fallback contradicted the lookup that established the standing, and the stat-detail fallback was unnecessary because all generated stat cards define `detailHtml`.
 
 Update [`CHANGELOG.md`](./CHANGELOG.md) whenever tests or coverage rules change.

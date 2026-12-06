@@ -1,7 +1,7 @@
 {
   "id": "hudziunited-amsa-girls",
   "name": "AMSA Girls Soccer Website",
-  "version": "1.1.4",
+  "version": "1.1.5",
   "versioning": "SemVer",
   "repository": "https://github.com/coachhudzi/HudziUnited",
   "repository_subdirectory": "amsa-girls/",
@@ -35,19 +35,19 @@
   },
   "quality": {
     "unit_test_coverage_target_percent": {
-      "statements": 75,
-      "branches": 75,
-      "functions": 75,
-      "lines": 75
+      "statements": 100,
+      "branches": 100,
+      "functions": 100,
+      "lines": 100
     },
     "coverage_latest_percent": {
-      "statements": 90.12,
-      "branches": 76.5,
-      "functions": 89.67,
-      "lines": 92.34
+      "statements": 100,
+      "branches": 100,
+      "functions": 100,
+      "lines": 100
     },
     "coverage_status": "measured_meeting_target",
-    "coverage_gap": "The GitHub Actions workflow enforces all four thresholds. Configure the main-branch rule to require both app checks before merging. The data-only public/assets/data.js payload is checked separately with a collection-shape smoke test."
+    "coverage_gap": "No uncovered maintained executable code. The data-only public/assets/data.js payload is excluded from executable-code coverage and separately checked with a collection-shape smoke test."
   },
   "updated": "2026-12-06"
 }

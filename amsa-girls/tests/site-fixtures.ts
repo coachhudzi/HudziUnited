@@ -10,7 +10,7 @@ type Player = {
   firstName: string;
   lastName: string;
   team: string;
-  grade: number;
+  grade?: number;
   position: string;
   jersey: string;
   varsityJersey?: string;
@@ -61,10 +61,28 @@ type RankingRow = {
   rating: number;
 };
 
+type LeaderRanks = {
+  points?: Record<string, number>;
+  keepers?: Record<string, number>;
+};
+
+type SitePage =
+  | "home"
+  | "schedule"
+  | "roster"
+  | "player"
+  | "handbook"
+  | "resources"
+  | "rankings"
+  | "coach-printables"
+  | "unknown";
+
+type BeforeScript = (body: HTMLElement) => void | (() => void);
+
 export type AmsaFixture = {
   schedule: ScheduleGame[];
   players: Player[];
-  seasonPlayers: SeasonRecord[];
+  seasonPlayers: SeasonRecord[] | null;
   ranking: {
     school: string;
     division: number;
@@ -73,18 +91,20 @@ export type AmsaFixture = {
     rating: number;
     updated: string;
   };
-  rankingsByDivision: Record<string, RankingRow[]>;
-  historicRankings: Array<{
-    season: string;
-    division: number;
-    rank: number;
-    wins: number;
-    losses: number;
-    ties: number;
-    scoreDiff: number;
-    opponentRating: number;
-    finalRating: number;
-  }>;
+  rankingsByDivision: Record<string, RankingRow[] | string | null> | null;
+  historicRankings:
+    | Array<{
+        season: string;
+        division: number;
+        rank: number;
+        wins: number;
+        losses: number;
+        ties: number;
+        scoreDiff: number;
+        opponentRating: number;
+        finalRating: number;
+      }>
+    | null;
   standings: {
     source: string;
     group: string;
@@ -104,9 +124,11 @@ export type AmsaFixture = {
   tgLeaders: {
     url: string;
     updated: string;
-    cmas: { points: Record<string, number>; keepers: Record<string, number> };
-    cmacD: { points: Record<string, number>; keepers: Record<string, number> };
-  };
+    cmas?: LeaderRanks;
+    cmacD?: LeaderRanks;
+    points?: Record<string, number>;
+    keepers?: Record<string, number>;
+  } | null;
   scheduleUpdated: string;
   statsWorkbookUpdated: string;
   handbookHtml: string;
@@ -364,24 +386,18 @@ export function createFixture(
 }
 
 export async function bootSitePage(
-  page:
-    | "home"
-    | "schedule"
-    | "roster"
-    | "player"
-    | "handbook"
-    | "resources"
-    | "rankings"
-    | "coach-printables",
+  page: SitePage,
   fixture: AmsaFixture = createFixture(),
   search = "",
   compact = false,
+  beforeScript?: BeforeScript,
 ): Promise<() => void> {
   vi.resetModules();
+  const templatePage = page === "unknown" ? "schedule" : page;
   const templatePath =
-    page === "home"
+    templatePage === "home"
       ? path.join(process.cwd(), "legacy", "index.html")
-      : path.join(process.cwd(), "public", `${page}.html`);
+      : path.join(process.cwd(), "public", `${templatePage}.html`);
   const html = readFileSync(templatePath, "utf8");
   const bodyMarkup = html.match(/<body\b[^>]*>([\s\S]*?)<\/body>/i)?.[1];
   if (!bodyMarkup) {
@@ -390,6 +406,7 @@ export async function bootSitePage(
 
   document.body.innerHTML = bodyMarkup;
   document.body.dataset.page = page === "coach-printables" ? "printables" : page;
+  const restoreSetup = beforeScript?.(document.body);
   window.history.replaceState(null, "", `/${page}.html${search ? `?${search}` : ""}`);
   Reflect.set(window, "AMSA_DATA", fixture);
   Object.defineProperty(window, "matchMedia", {
@@ -444,5 +461,6 @@ export async function bootSitePage(
     listeners.forEach(([type, listener, options]) => {
       window.removeEventListener(type, listener, options);
     });
+    restoreSetup?.();
   };
 }

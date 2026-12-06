@@ -29,6 +29,8 @@ describe("AMSA fallback and alternate data states", () => {
         {
           ...player,
           name: `Fictional <Player> & "One" 'Guest'`,
+          jersey: "",
+          varsityJersey: "",
           season: { ...player.season, goals: 1, points: 1 },
         },
       ],
@@ -81,6 +83,10 @@ describe("AMSA fallback and alternate data states", () => {
 
   it("formats draws and scrimmages without counting scrimmage results", async () => {
     const base = createFixture();
+    const standings = base.standings;
+    if (!standings) {
+      throw new Error("The base fixture must include standings.");
+    }
     const fixture = createFixture({
       schedule: [
         ...base.schedule,
@@ -108,18 +114,33 @@ describe("AMSA fallback and alternate data states", () => {
           result: "T 1-1",
           type: "League",
         },
+        {
+          ...base.schedule[0],
+          date: "2026-11-10",
+          opponent: "Blue Hills Regional Tech School",
+          result: "W 2-0",
+          type: "League",
+        },
+        { ...base.schedule[1], opponent: "", type: "League" },
       ],
+      standings: {
+        ...standings,
+        teams: standings.teams.map((team) =>
+          team.isAmsa ? { ...team, league: "" } : team,
+        ),
+      },
     });
 
     cleanupPage = await bootSitePage("schedule", fixture);
 
     expect(getElement("#schedule-record").textContent).toContain(
-      "Overall 1–1–1",
+      "Overall 2–1–1",
     );
     expect(getElement("#schedule-rows").textContent).toContain("Scrimmage");
     expect(getElement(".result-loss").textContent).toBe("L 0-2");
     expect(getElement(".result-draw").textContent).toBe("T 1-1");
     expect(getElement(".forfeit-badge").textContent).toBe("Forfeit");
+    expect(getElement(".playoff-badge").textContent).toBe("Playoffs");
     expect(getElement(".veo-recording-link").getAttribute("rel")).toBe(
       "noopener noreferrer",
     );

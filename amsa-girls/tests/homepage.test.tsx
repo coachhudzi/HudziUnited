@@ -10,4 +10,5 @@ describe("AMSA Girls homepage", () => {
       screen.getByRole("heading", { level: 1, name: "Season snapshot" }),
     ).toBeTruthy();
   });
+
 });
